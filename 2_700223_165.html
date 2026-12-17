@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ใบงานปฏิบัติการที่ 2: แรง มวล และแรงเสียดทาน | 700223-165 ฟิสิกส์พื้นฐาน</title>
+  <style>
+    :root {
+      --navy: #143250;
+      --navy-dark: #0e243a;
+      --teal: #0f766e;
+      --teal-soft: #e6f4f1;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --border: #d8e1eb;
+      --text: #1e293b;
+      --muted: #64748b;
+      --danger: #dc2626;
+      --success: #15803d;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans Thai", "Sarabun", "Tahoma", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, #164e63 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 25px rgba(20, 50, 80, 0.14);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.28rem, 2.5vw, 1.72rem);
+      line-height: 1.3;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.94rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.85rem;
+      color: #e2e8f0;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--teal-soft);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Form Controls */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .member-row {
+      display: grid;
+      grid-template-columns: 74px 180px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .member-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .member-label {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.9rem;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: var(--text);
+      background: #ffffff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.89rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--navy-dark); }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #ffffff;
+    }
+    .btn-teal:hover { background: #0d635c; }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: #cbd5e1;
+    }
+    .btn-outline:hover { background: #f1f5f9; }
+
+    .btn-danger {
+      background: #fff1f2;
+      color: var(--danger);
+      border-color: #fecdd3;
+    }
+    .btn-danger:hover { background: #ffe4e6; }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.83rem;
+    }
+
+    /* Procedure & Interactive FBD */
+    .instruction-list {
+      margin: 0 0 12px;
+      padding-left: 20px;
+    }
+    .instruction-list li {
+      margin-bottom: 6px;
+      font-size: 0.93rem;
+    }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 780px) {
+      .sim-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .canvas-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    canvas {
+      width: 100%;
+      height: auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    .controls-panel {
+      display: grid;
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+
+    .mass-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--teal);
+    }
+
+    .fbd-readout {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .readout-chip {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .readout-chip .lbl {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .readout-chip .val {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 9px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.84rem;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    td input[type="number"] {
+      min-width: 82px;
+      text-align: center;
+      padding: 6px 7px;
+    }
+
+    .calc-val {
+      font-weight: 700;
+      color: var(--teal);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--teal-soft);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--navy);
+    }
+
+    .status-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .question-box {
+      margin-bottom: 14px;
+    }
+    .question-box label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--navy);
+      font-size: 0.93rem;
+    }
+
+    .print-only {
+      display: none;
+    }
+
+    /* Toast & Modal */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy-dark);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.89rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 50;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 14px;
+      max-width: 400px;
+      width: 100%;
+      padding: 20px 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+    }
+    .modal-card h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+    }
+    .modal-card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Print styles (A4 clean lab report) */
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 11pt;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block;
+      }
+      .hero {
+        background: #143250 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 12px 16px;
+        margin-bottom: 10px;
+        box-shadow: none;
+      }
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-color: #94a3b8;
+      }
+      th {
+        background: #143250 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .summary-strip {
+        background: #e6f4f1 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      input, textarea {
+        border: 1px solid #94a3b8;
+      }
+      .sim-layout {
+        grid-template-columns: 1fr;
+      }
+      .sign-box {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px dashed #94a3b8;
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="hero">
+      <div class="hero-badge">700223-165 ฟิสิกส์พื้นฐาน · ภาคการศึกษาที่ 2/2569</div>
+      <h1>ปฏิบัติการที่ 2: แรง มวล และแรงเสียดทาน (Forces &amp; Motion: Basics)</h1>
+      <p>ใบงานบันทึกผลแล็บประจำกลุ่ม (2–3 คนต่อกลุ่ม) สำหรับนักศึกษาสาขาวิชาวิทยาศาสตร์การประมง</p>
+      <div class="hero-meta">
+        <span>ผู้สอน: ผศ.ดร.พิสิษฐ์ สุวรรณแพทย์</span>
+        <span>ห้องเรียน: อาคารเรียนรวม ร.2106 (วันศุกร์ 14:50–17:30 น.)</span>
+      </div>
+    </header>
+
+    <!-- Section 1: Group Info (2-3 Members) -->
+    <section class="card" id="groupSection">
+      <div class="card-header">
+        <h2 class="card-title"><span class="step-num">1</span> ข้อมูลสมาชิกกลุ่ม (2–3 คน)</h2>
+        <div class="btn-row no-print">
+          <button type="button" class="btn btn-outline btn-sm" id="toggleMember3Btn">+ เพิ่มคนที่ 3</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 12px;">
+        <div>
+          <label class="field-label" for="groupName">ชื่อกลุ่ม / หมายเลขกลุ่ม</label>
+          <input type="text" id="groupName" placeholder="เช่น กลุ่ม 02 (กุ้งขาวเพชรบุรี)" />
+        </div>
+        <div>
+          <label class="field-label" for="labDate">วันที่ทำปฏิบัติการ</label>
+          <input type="text" id="labDate" placeholder="เช่น ศุกร์ที่ 19 ธันวาคม 2569" />
+        </div>
+      </div>
+
+      <div id="membersContainer">
+        <!-- Member 1 -->
+        <div class="member-row" data-member="1">
+          <div class="member-label">คนที่ 1</div>
+          <div>
+            <label class="field-label" for="id1">รหัสนักศึกษา</label>
+            <input type="text" id="id1" placeholder="เช่น 680123456" />
+          </div>
+          <div>
+            <label class="field-label" for="name1">ชื่อ - นามสกุล</label>
+            <input type="text" id="name1" placeholder="กรอกชื่อ-นามสกุล สมาชิกคนที่ 1" />
+          </div>
+          <div class="status-note">หัวหน้ากลุ่ม</div>
+        </div>
+
+        <!-- Member 2 -->
+        <div class="member-row" data-member="2">
+          <div class="member-label">คนที่ 2</div>
+          <div>
+            <label class="field-label" for="id2">รหัสนักศึกษา</label>
+            <input type="text" id="id2" placeholder="เช่น 680123457" />
+          </div>
+          <div>
+            <label class="field-label" for="name2">ชื่อ - นามสกุล</label>
+            <input type="text" id="name2" placeholder="กรอกชื่อ-นามสกุล สมาชิกคนที่ 2" />
+          </div>
+          <div class="status-note">สมาชิก</div>
+        </div>
+
+        <!-- Member 3 (Optional) -->
+        <div class="member-row" data-member="3" id="member3Row" style="display: none;">
+          <div class="member-label">คนที่ 3</div>
+          <div>
+            <label class="field-label" for="id3">รหัสนักศึกษา</label>
+            <input type="text" id="id3" placeholder="เช่น 680123458" />
+          </div>
+          <div>
+            <label class="field-label" for="name3">ชื่อ - นามสกุล</label>
+            <input type="text" id="name3" placeholder="กรอกชื่อ-นามสกุล สมาชิกคนที่ 3" />
+          </div>
+          <div class="no-print">
+            <button type="button" class="btn btn-danger btn-sm" id="removeMember3Btn">ลบคนที่ 3</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: PhET Procedure & Interactive FBD -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title"><span class="step-num">2</span> ขั้นตอนการทดลอง PhET: Forces and Motion: Basics</h2>
+        <a class="btn btn-teal btn-sm no-print" href="https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_all.html" target="_blank" rel="noopener noreferrer">
+          เปิด PhET Forces &amp; Motion ↗
+        </a>
+      </div>
+
+      <div class="sim-layout">
+        <div>
+          <ol class="instruction-list">
+            <li>เปิดโปรแกรมจำลอง <strong>PhET: Forces and Motion: Basics</strong> แล้วเลือกแถบ <strong>Friction</strong></li>
+            <li>ติ๊กเปิดแสดงค่า <strong>Forces</strong>, <strong>Values</strong>, <strong>Masses</strong> และ <strong>Speed</strong> บนมุมขวาบน</li>
+            <li>วางกล่องมวล <strong>50 kg</strong> ปรับแถบแรงเสียดทาน (Friction) ไว้<strong>ตรงกลาง</strong> ค่อย ๆ เพิ่มแรงผลักทีละ <strong>25 N</strong> จนกล่องเริ่มขยับ แล้วบันทึกค่าแรงเสียดทานสถิตสูงสุด (<strong>f<sub>s,max</sub></strong>)</li>
+            <li>เมื่อกล่องเริ่มเคลื่อนที่แล้ว สังเกตและบันทึกค่าแรงเสียดทานจลน์ (<strong>f<sub>k</sub></strong>) เทียบกับค่าก่อนขยับ</li>
+            <li>เพิ่มมวลเป็น <strong>100 kg</strong> และ <strong>150 kg</strong> แล้วทำซ้ำ เพื่อตรวจว่าแรงเสียดทานแปรผันตรงกับแรงปฏิกิริยาตั้งฉาก <strong>N = mg</strong> หรือไม่</li>
+          </ol>
+          <p class="status-note">
+            <strong>สมการอ้างอิงบทที่ 2:</strong> แรงตั้งฉาก <strong>N = mg</strong> (ใช้ g = 9.81 m/s²), แรงเสียดทานสถิตสูงสุด <strong>f<sub>s,max</sub> = μ<sub>s</sub>N</strong> และแรงเสียดทานจลน์ <strong>f<sub>k</sub> = μ<sub>k</sub>N</strong>
+          </p>
+        </div>
+
+        <!-- Interactive FBD Sandbox (hidden controls on print, clean diagram kept) -->
+        <div class="canvas-box no-print">
+          <div style="font-weight: 700; color: var(--navy); font-size: 0.9rem; margin-bottom: 6px;">
+            แบบจำลองแผนภาพวัตถุอิสระ (FBD) ช่วยทำความเข้าใจก่อนเริ่มแล็บ
+          </div>
+          <canvas id="fbdCanvas" width="420" height="210" aria-label="แผนภาพวัตถุอิสระของลังปลา"></canvas>
+          <div class="controls-panel">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+              <span style="font-weight: 600; color: var(--navy);">เลือกมวลลังปลา:</span>
+              <div class="mass-pills" role="group" aria-label="เลือกมวลลังปลา">
+                <button type="button" class="pill-btn active" data-mass="50">50 kg</button>
+                <button type="button" class="pill-btn" data-mass="100">100 kg</button>
+                <button type="button" class="pill-btn" data-mass="150">150 kg</button>
+              </div>
+            </div>
+            <div class="slider-row">
+              <label for="forceSlider" style="font-weight: 600; color: var(--navy); white-space: nowrap;">แรงผลัก F:</label>
+              <input type="range" id="forceSlider" min="0" max="500" step="25" value="100" />
+              <strong id="forceValLabel" style="min-width: 52px; text-align: right;">100 N</strong>
+            </div>
+            <div class="fbd-readout">
+              <div class="readout-chip">
+                <span class="lbl">สถานะวัตถุ</span>
+                <span class="val" id="fbdState">หยุดนิ่ง</span>
+              </div>
+              <div class="readout-chip">
+                <span class="lbl">แรงเสียดทาน (f)</span>
+                <span class="val" id="fbdFric">100 N</span>
+              </div>
+              <div class="readout-chip">
+                <span class="lbl">ความเร่ง (a)</span>
+                <span class="val" id="fbdAcc">0.00 m/s²</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Data Table & Live Graph -->
+    <section class="card" id="tableSection">
+      <div class="card-header">
+        <h2 class="card-title"><span class="step-num">3</span> ตารางบันทึกผลและกราฟความสัมพันธ์ระหว่างแรงเสียดทานกับแรงตั้งฉาก</h2>
+        <span class="status-note">ใช้ค่า g = 9.81 m/s²</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>มวลกล่อง m (kg)</th>
+              <th>แรงตั้งฉาก N = mg (N)</th>
+              <th>แรงเสียดทานสถิตสูงสุด<br />f<sub>s,max</sub> (N)</th>
+              <th>แรงเสียดทานจลน์<br />f<sub>k</sub> (N)</th>
+              <th>μ<sub>s</sub> = f<sub>s,max</sub> / N</th>
+              <th>μ<sub>k</sub> = f<sub>k</sub> / N</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>50</strong></td>
+              <td><span class="calc-val" id="n50">490.5</span></td>
+              <td><input type="number" step="1" min="0" id="fs50" placeholder="กรอกค่า (N)" /></td>
+              <td><input type="number" step="1" min="0" id="fk50" placeholder="กรอกค่า (N)" /></td>
+              <td><span class="calc-val" id="mus50">—</span></td>
+              <td><span class="calc-val" id="muk50">—</span></td>
+            </tr>
+            <tr>
+              <td><strong>100</strong></td>
+              <td><span class="calc-val" id="n100">981.0</span></td>
+              <td><input type="number" step="1" min="0" id="fs100" placeholder="กรอกค่า (N)" /></td>
+              <td><input type="number" step="1" min="0" id="fk100" placeholder="กรอกค่า (N)" /></td>
+              <td><span class="calc-val" id="mus100">—</span></td>
+              <td><span class="calc-val" id="muk100">—</span></td>
+            </tr>
+            <tr>
+              <td><strong>150</strong></td>
+              <td><span class="calc-val" id="n150">1471.5</span></td>
+              <td><input type="number" step="1" min="0" id="fs150" placeholder="กรอกค่า (N)" /></td>
+              <td><input type="number" step="1" min="0" id="fk150" placeholder="กรอกค่า (N)" /></td>
+              <td><span class="calc-val" id="mus150">—</span></td>
+              <td><span class="calc-val" id="muk150">—</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="summary-strip" id="avgStrip">
+        <span>ค่าเฉลี่ยสัมประสิทธิ์แรงเสียดทานสถิต <strong>μ<sub>s</sub> เฉลี่ย = <span id="avgMus">—</span></strong></span>
+        <span>ค่าเฉลี่ยสัมประสิทธิ์แรงเสียดทานจลน์ <strong>μ<sub>k</sub> เฉลี่ย = <span id="avgMuk">—</span></strong></span>
+      </div>
+
+      <div style="margin-top: 14px;">
+        <div style="font-weight: 700; color: var(--navy); font-size: 0.92rem; margin-bottom: 6px;">
+          กราฟแสดงความสัมพันธ์ระหว่างแรงเสียดทาน (f) กับแรงตั้งฉาก (N) — อัปเดตอัตโนมัติจากตาราง
+        </div>
+        <canvas id="graphCanvas" width="880" height="260" aria-label="กราฟแรงเสียดทานเทียบกับแรงตั้งฉาก"></canvas>
+      </div>
+    </section>
+
+    <!-- Section 4: Discussion Questions -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title"><span class="step-num">4</span> สรุปและอภิปรายผลท้ายปฏิบัติการ</h2>
+      </div>
+
+      <div class="question-box">
+        <label for="q1">1. จากตารางและกราฟ เมื่อเพิ่มมวลกล่องจาก 50 kg เป็น 100 kg และ 150 kg แรงเสียดทานสถิตสูงสุด (f<sub>s,max</sub>) และแรงเสียดทานจลน์ (f<sub>k</sub>) เปลี่ยนแปลงสัมพันธ์กับแรงตั้งฉาก (N) อย่างไร?</label>
+        <textarea id="q1" placeholder="อธิบายแนวโน้มของกราฟและความคงที่ของค่า μ_s และ μ_k..."></textarea>
+      </div>
+
+      <div class="question-box">
+        <label for="q2">2. เหตุใดการออกแรงผลักกล่องให้เริ่มขยับจากหยุดนิ่งจึงต้องใช้แรงมากกว่าตอนที่กล่องไถลไปแล้ว? (อ้างอิงค่า μ<sub>s</sub> กับ μ<sub>k</sub> จากการทดลองของกลุ่ม)</label>
+        <textarea id="q2" placeholder="เปรียบเทียบค่าแรงเสียดทานสถิตสูงสุดกับแรงเสียดทานจลน์ที่ได้จริงจากการทดลอง..."></textarea>
+      </div>
+
+      <div class="question-box" style="margin-bottom: 0;">
+        <label for="q3">3. ยกตัวอย่างการประยุกต์เรื่องแรงเสียดทานในงานประมง (เช่น การลากลังปลาน้ำแข็งบนพื้นแพปลา หรือการวางถังลูกพันธุ์ปลาบนพื้นรถบรรทุก) ว่ากรณีใดควรลด และกรณีใดควรเพิ่มแรงเสียดทาน</label>
+        <textarea id="q3" placeholder="เขียนแนวคิดการนำไปใช้จริงในงานประมง..."></textarea>
+      </div>
+
+      <!-- Print-only sign-off -->
+      <div class="print-only sign-box">
+        <div>
+          ลงชื่อผู้ส่งงาน (ตัวแทนกลุ่ม) ....................................................<br />
+          วันที่ส่ง ....................................................
+        </div>
+        <div>
+          บันทึกคะแนนผู้สอน: ............... / ............... คะแนน<br />
+          ความเห็นผู้สอน ..................................................................
+        </div>
+      </div>
+    </section>
+
+    <!-- Action Bar -->
+    <div class="card no-print" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+      <div class="status-note" id="saveStatus">ข้อมูลจะถูกบันทึกลงในเบราว์เซอร์อัตโนมัติ</div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-outline" id="saveBtn">บันทึกข้อมูล</button>
+        <button type="button" class="btn btn-primary" id="printBtn">พิมพ์ / บันทึกเป็น PDF ส่งงาน</button>
+        <button type="button" class="btn btn-danger" id="clearBtn">ล้างข้อมูล</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Confirm Clear Modal -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 id="modalTitle">ยืนยันการล้างข้อมูลใบงาน</h3>
+      <p>ข้อมูลสมาชิกกลุ่ม ตัวเลขในตาราง และคำตอบทั้งหมดในหน้านี้จะถูกลบออก ต้องการดำเนินการต่อหรือไม่?</p>
+      <div class="btn-row" style="justify-content: flex-end;">
+        <button type="button" class="btn btn-outline" id="cancelClearBtn">ยกเลิก</button>
+        <button type="button" class="btn btn-danger" id="confirmClearBtn">ล้างข้อมูลทั้งหมด</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "phys700223_lab02_v1";
+      const G = 9.81;
+      const MASSES = [50, 100, 150];
+      const FIELD_IDS = [
+        "groupName", "labDate",
+        "id1", "name1", "id2", "name2", "id3", "name3",
+        "fs50", "fk50", "fs100", "fk100", "fs150", "fk150",
+        "q1", "q2", "q3"
+      ];
+
+      const member3Row = document.getElementById("member3Row");
+      const toggleMember3Btn = document.getElementById("toggleMember3Btn");
+      const removeMember3Btn = document.getElementById("removeMember3Btn");
+      const saveBtn = document.getElementById("saveBtn");
+      const printBtn = document.getElementById("printBtn");
+      const clearBtn = document.getElementById("clearBtn");
+      const confirmModal = document.getElementById("confirmModal");
+      const cancelClearBtn = document.getElementById("cancelClearBtn");
+      const confirmClearBtn = document.getElementById("confirmClearBtn");
+      const saveStatus = document.getElementById("saveStatus");
+      const toastEl = document.getElementById("toast");
+
+      let hasMember3 = false;
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+      }
+
+      function setMember3Visible(visible) {
+        hasMember3 = visible;
+        member3Row.style.display = visible ? "grid" : "none";
+        toggleMember3Btn.style.display = visible ? "none" : "inline-flex";
+      }
+
+      function saveData(silent) {
+        const payload = { hasMember3, fields: {} };
+        FIELD_IDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) payload.fields[id] = el.value;
+        });
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, "0");
+          const mm = String(now.getMinutes()).padStart(2, "0");
+          saveStatus.textContent = "บันทึกล่าสุดเวลา " + hh + ":" + mm + " น.";
+          if (!silent) showToast("บันทึกข้อมูลใบงานเรียบร้อย");
+        } catch (err) {
+          if (!silent) showToast("ไม่สามารถบันทึกในเบราว์เซอร์ได้");
+        }
+      }
+
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const payload = JSON.parse(raw);
+          if (payload && typeof payload === "object") {
+            if (payload.hasMember3) setMember3Visible(true);
+            if (payload.fields) {
+              FIELD_IDS.forEach((id) => {
+                const el = document.getElementById(id);
+                if (el && payload.fields[id] !== undefined) {
+                  el.value = payload.fields[id];
+                }
+              });
+            }
+          }
+        } catch (err) {
+          // Ignore storage read errors
+        }
+      }
+
+      // Compute mu_s, mu_k, averages, and update live graph
+      function updateCalculationsAndGraph() {
+        const musList = [];
+        const mukList = [];
+        const fsPoints = [];
+        const fkPoints = [];
+
+        MASSES.forEach((m) => {
+          const N = m * G;
+          const fsRaw = document.getElementById("fs" + m).value;
+          const fkRaw = document.getElementById("fk" + m).value;
+          const musEl = document.getElementById("mus" + m);
+          const mukEl = document.getElementById("muk" + m);
+
+          const fsVal = parseFloat(fsRaw);
+          const fkVal = parseFloat(fkRaw);
+
+          if (!Number.isNaN(fsVal) && fsVal >= 0 && fsRaw.trim() !== "") {
+            const mus = fsVal / N;
+            musEl.textContent = mus.toFixed(3);
+            musList.push(mus);
+            fsPoints.push({ x: N, y: fsVal });
+          } else {
+            musEl.textContent = "—";
+          }
+
+          if (!Number.isNaN(fkVal) && fkVal >= 0 && fkRaw.trim() !== "") {
+            const muk = fkVal / N;
+            mukEl.textContent = muk.toFixed(3);
+            mukList.push(muk);
+            fkPoints.push({ x: N, y: fkVal });
+          } else {
+            mukEl.textContent = "—";
+          }
+        });
+
+        const avgMusEl = document.getElementById("avgMus");
+        const avgMukEl = document.getElementById("avgMuk");
+
+        avgMusEl.textContent = musList.length
+          ? (musList.reduce((a, b) => a + b, 0) / musList.length).toFixed(3)
+          : "—";
+        avgMukEl.textContent = mukList.length
+          ? (mukList.reduce((a, b) => a + b, 0) / mukList.length).toFixed(3)
+          : "—";
+
+        drawFrictionGraph(fsPoints, fkPoints);
+      }
+
+      // Live Graph: Friction (N) vs Normal Force N (N)
+      const graphCanvas = document.getElementById("graphCanvas");
+      const gCtx = graphCanvas.getContext("2d");
+
+      function drawFrictionGraph(fsPts, fkPts) {
+        const w = graphCanvas.width;
+        const h = graphCanvas.height;
+        gCtx.clearRect(0, 0, w, h);
+
+        const padL = 70, padR = 30, padT = 26, padB = 46;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        const maxX = 1600;
+        const maxDataY = Math.max(
+          450,
+          ...fsPts.map((p) => p.y),
+          ...fkPts.map((p) => p.y)
+        );
+        const maxY = Math.ceil(maxDataY / 100) * 100;
+
+        const mapX = (x) => padL + (x / maxX) * plotW;
+        const mapY = (y) => padT + plotH - (y / maxY) * plotH;
+
+        // Grid
+        gCtx.save();
+        gCtx.strokeStyle = "#e2e8f0";
+        gCtx.lineWidth = 1;
+        for (let x = 0; x <= maxX; x += 200) {
+          const px = mapX(x);
+          gCtx.beginPath(); gCtx.moveTo(px, padT); gCtx.lineTo(px, padT + plotH); gCtx.stroke();
+          gCtx.fillStyle = "#64748b";
+          gCtx.font = "11px sans-serif";
+          gCtx.textAlign = "center";
+          gCtx.fillText(String(x), px, padT + plotH + 16);
+        }
+        const stepY = maxY <= 500 ? 100 : 200;
+        for (let y = 0; y <= maxY; y += stepY) {
+          const py = mapY(y);
+          gCtx.beginPath(); gCtx.moveTo(padL, py); gCtx.lineTo(padL + plotW, py); gCtx.stroke();
+          gCtx.fillStyle = "#64748b";
+          gCtx.font = "11px sans-serif";
+          gCtx.textAlign = "right";
+          gCtx.fillText(String(y), padL - 8, py + 4);
+        }
+
+        // Axes
+        gCtx.strokeStyle = "#334155";
+        gCtx.lineWidth = 1.5;
+        gCtx.beginPath();
+        gCtx.moveTo(padL, padT);
+        gCtx.lineTo(padL, padT + plotH);
+        gCtx.lineTo(padL + plotW, padT + plotH);
+        gCtx.stroke();
+
+        // Axis titles
+        gCtx.fillStyle = "#143250";
+        gCtx.font = "bold 12px sans-serif";
+        gCtx.textAlign = "center";
+        gCtx.fillText("แรงปฏิกิริยาตั้งฉาก N (นิวตัน)", padL + plotW / 2, h - 8);
+
+        gCtx.save();
+        gCtx.translate(18, padT + plotH / 2);
+        gCtx.rotate(-Math.PI / 2);
+        gCtx.fillText("แรงเสียดทาน f (นิวตัน)", 0, 0);
+        gCtx.restore();
+
+        // Plot series helper
+        function plotSeries(pts, color, dash) {
+          if (!pts.length) return;
+          const sorted = [...pts].sort((a, b) => a.x - b.x);
+          gCtx.save();
+          gCtx.strokeStyle = color;
+          gCtx.fillStyle = color;
+          gCtx.lineWidth = 2.5;
+          if (dash) gCtx.setLineDash(dash);
+
+          gCtx.beginPath();
+          sorted.forEach((p, idx) => {
+            const px = mapX(p.x);
+            const py = mapY(p.y);
+            if (idx === 0) gCtx.moveTo(px, py);
+            else gCtx.lineTo(px, py);
+          });
+          gCtx.stroke();
+          gCtx.setLineDash([]);
+
+          sorted.forEach((p) => {
+            const px = mapX(p.x);
+            const py = mapY(p.y);
+            gCtx.beginPath();
+            gCtx.arc(px, py, 5, 0, Math.PI * 2);
+            gCtx.fill();
+            gCtx.fillStyle = "#ffffff";
+            gCtx.beginPath();
+            gCtx.arc(px, py, 2, 0, Math.PI * 2);
+            gCtx.fill();
+            gCtx.fillStyle = color;
+          });
+          gCtx.restore();
+        }
+
+        plotSeries(fsPts, "#d97706", null);
+        plotSeries(fkPts, "#0f766e", [6, 4]);
+
+        if (!fsPts.length && !fkPts.length) {
+          gCtx.fillStyle = "#94a3b8";
+          gCtx.font = "13px sans-serif";
+          gCtx.textAlign = "center";
+          gCtx.fillText("กรอกค่า f_s,max และ f_k ในตารางด้านบนเพื่อพล็อตกราฟอัตโนมัติ", padL + plotW / 2, padT + plotH / 2);
+        }
+
+        // Legend
+        const legX = padL + 16;
+        const legY = padT + 14;
+        gCtx.fillStyle = "rgba(255,255,255,0.92)";
+        gCtx.strokeStyle = "#cbd5e1";
+        gCtx.lineWidth = 1;
+        gCtx.fillRect(legX - 8, legY - 12, 225, 42);
+        gCtx.strokeRect(legX - 8, legY - 12, 225, 42);
+
+        gCtx.fillStyle = "#d97706";
+        gCtx.fillRect(legX, legY - 3, 18, 3);
+        gCtx.fillStyle = "#1e293b";
+        gCtx.font = "12px sans-serif";
+        gCtx.textAlign = "left";
+        gCtx.fillText("แรงเสียดทานสถิตสูงสุด (f_s,max)", legX + 24, legY + 2);
+
+        gCtx.fillStyle = "#0f766e";
+        gCtx.fillRect(legX, legY + 15, 18, 3);
+        gCtx.fillStyle = "#1e293b";
+        gCtx.fillText("แรงเสียดทานจลน์ (f_k)", legX + 24, legY + 20);
+
+        gCtx.restore();
+      }
+
+      // Interactive FBD Sandbox
+      const fbdCanvas = document.getElementById("fbdCanvas");
+      const fCtx = fbdCanvas.getContext("2d");
+      const forceSlider = document.getElementById("forceSlider");
+      const forceValLabel = document.getElementById("forceValLabel");
+      const fbdStateEl = document.getElementById("fbdState");
+      const fbdFricEl = document.getElementById("fbdFric");
+      const fbdAccEl = document.getElementById("fbdAcc");
+      const massPills = document.querySelectorAll(".pill-btn");
+
+      let simMass = 50;
+      const SIM_MUS = 0.25;
+      const SIM_MUK = 0.19;
+
+      function drawFbdArrow(x1, y1, x2, y2, color, label, offset) {
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        if (len < 6) return;
+        const angle = Math.atan2(dy, dx);
+        const head = 9;
+
+        fCtx.save();
+        fCtx.strokeStyle = color;
+        fCtx.fillStyle = color;
+        fCtx.lineWidth = 3;
+        fCtx.beginPath();
+        fCtx.moveTo(x1, y1);
+        fCtx.lineTo(x2, y2);
+        fCtx.stroke();
+
+        fCtx.beginPath();
+        fCtx.moveTo(x2, y2);
+        fCtx.lineTo(x2 - head * Math.cos(angle - Math.PI / 6), y2 - head * Math.sin(angle - Math.PI / 6));
+        fCtx.lineTo(x2 - head * Math.cos(angle + Math.PI / 6), y2 - head * Math.sin(angle + Math.PI / 6));
+        fCtx.closePath();
+        fCtx.fill();
+
+        if (label) {
+          fCtx.font = "bold 12px sans-serif";
+          fCtx.textAlign = "center";
+          fCtx.fillText(label, (x1 + x2) / 2 + offset.x, (y1 + y2) / 2 + offset.y);
+        }
+        fCtx.restore();
+      }
+
+      function renderFBD() {
+        const F = Number(forceSlider.value);
+        forceValLabel.textContent = F + " N";
+
+        const N = simMass * G;
+        const fsMax = SIM_MUS * N;
+        const fk = SIM_MUK * N;
+
+        let fric = 0;
+        let moving = false;
+        let acc = 0;
+
+        if (F === 0) {
+          fric = 0;
+          moving = false;
+          acc = 0;
+        } else if (F <= fsMax) {
+          fric = F;
+          moving = false;
+          acc = 0;
+        } else {
+          fric = fk;
+          moving = true;
+          acc = (F - fk) / simMass;
+        }
+
+        fbdStateEl.textContent = moving ? "กำลังไถล" : "หยุดนิ่ง";
+        fbdStateEl.style.color = moving ? "#0f766e" : "#143250";
+        fbdFricEl.textContent = Math.round(fric) + " N";
+        fbdAccEl.textContent = acc.toFixed(2) + " m/s²";
+
+        const w = fbdCanvas.width;
+        const h = fbdCanvas.height;
+        fCtx.clearRect(0, 0, w, h);
+
+        // Floor
+        const floorY = 148;
+        fCtx.fillStyle = "#e2e8f0";
+        fCtx.fillRect(0, floorY, w, h - floorY);
+        fCtx.strokeStyle = "#94a3b8";
+        fCtx.lineWidth = 2;
+        fCtx.beginPath();
+        fCtx.moveTo(0, floorY);
+        fCtx.lineTo(w, floorY);
+        fCtx.stroke();
+
+        // Crate
+        const boxW = 86;
+        const boxH = 56;
+        const cx = w / 2;
+        const cy = floorY - boxH / 2;
+        fCtx.fillStyle = moving ? "#e6f4f1" : "#f1f5f9";
+        fCtx.strokeStyle = "#143250";
+        fCtx.lineWidth = 2;
+        fCtx.fillRect(cx - boxW / 2, floorY - boxH, boxW, boxH);
+        fCtx.strokeRect(cx - boxW / 2, floorY - boxH, boxW, boxH);
+
+        fCtx.fillStyle = "#143250";
+        fCtx.font = "bold 14px sans-serif";
+        fCtx.textAlign = "center";
+        fCtx.fillText(simMass + " kg", cx, cy + 5);
+
+        // Vertical forces N (up) and W=mg (down)
+        const vLen = 48;
+        drawFbdArrow(cx, floorY - boxH, cx, floorY - boxH - vLen, "#0f766e", "N = " + Math.round(N) + " N", { x: 46, y: 4 });
+        drawFbdArrow(cx, floorY, cx, floorY + vLen, "#475569", "W = " + Math.round(N) + " N", { x: 48, y: 4 });
+
+        // Horizontal forces F (right) and f (left)
+        const scaleH = 0.24;
+        if (F > 0) {
+          const fLen = Math.min(130, Math.max(24, F * scaleH));
+          drawFbdArrow(cx + boxW / 2, cy, cx + boxW / 2 + fLen, cy, "#d97706", "F = " + F + " N", { x: 0, y: -12 });
+        }
+        if (fric > 0) {
+          const frLen = Math.min(130, Math.max(24, fric * scaleH));
+          const frLabel = (moving ? "f_k = " : "f_s = ") + Math.round(fric) + " N";
+          drawFbdArrow(cx - boxW / 2, cy, cx - boxW / 2 - frLen, cy, "#dc2626", frLabel, { x: 0, y: -12 });
+        }
+      }
+
+      massPills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          massPills.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          simMass = Number(btn.dataset.mass);
+          renderFBD();
+        });
+      });
+
+      forceSlider.addEventListener("input", renderFBD);
+
+      // Member 3 controls
+      toggleMember3Btn.addEventListener("click", () => {
+        setMember3Visible(true);
+        saveData(true);
+      });
+
+      removeMember3Btn.addEventListener("click", () => {
+        document.getElementById("id3").value = "";
+        document.getElementById("name3").value = "";
+        setMember3Visible(false);
+        saveData(true);
+        showToast("นำช่องสมาชิกคนที่ 3 ออกแล้ว");
+      });
+
+      // Auto-save & live calculations on input
+      FIELD_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", () => {
+            saveData(true);
+            if (id.startsWith("fs") || id.startsWith("fk")) {
+              updateCalculationsAndGraph();
+            }
+          });
+        }
+      });
+
+      // Save / Print / Clear
+      saveBtn.addEventListener("click", () => saveData(false));
+      printBtn.addEventListener("click", () => {
+        saveData(true);
+        window.print();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        confirmModal.classList.add("open");
+      });
+      cancelClearBtn.addEventListener("click", () => {
+        confirmModal.classList.remove("open");
+      });
+      confirmClearBtn.addEventListener("click", () => {
+        FIELD_IDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.value = "";
+        });
+        setMember3Visible(false);
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {}
+        confirmModal.classList.remove("open");
+        updateCalculationsAndGraph();
+        saveStatus.textContent = "ล้างข้อมูลเรียบร้อยแล้ว";
+        showToast("ล้างข้อมูลใบงานทั้งหมดแล้ว");
+      });
+
+      loadData();
+      updateCalculationsAndGraph();
+      renderFBD();
+    })();
+  </script>
+</body>
+</html>
