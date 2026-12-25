@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ใบงานปฏิบัติการที่ 3: กฎกำลังสองผกผันของแรงโน้มถ่วง | 700223-165 ฟิสิกส์พื้นฐาน</title>
+  <style>
+    :root {
+      --navy: #143250;
+      --navy-dark: #0e243a;
+      --teal: #0f766e;
+      --teal-soft: #e6f4f1;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --border: #d8e1eb;
+      --text: #1e293b;
+      --muted: #64748b;
+      --danger: #dc2626;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans Thai", "Sarabun", "Tahoma", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, #164e63 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 25px rgba(20, 50, 80, 0.14);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.26rem, 2.5vw, 1.7rem);
+      line-height: 1.3;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.94rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.85rem;
+      color: #e2e8f0;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--teal-soft);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Form Controls */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .member-row {
+      display: grid;
+      grid-template-columns: 74px 180px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .member-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .member-label {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.9rem;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: var(--text);
+      background: #ffffff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.89rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary { background: var(--navy); color: #ffffff; }
+    .btn-primary:hover { background: var(--navy-dark); }
+
+    .btn-teal { background: var(--teal); color: #ffffff; }
+    .btn-teal:hover { background: #0d635c; }
+
+    .btn-outline { background: #ffffff; color: var(--navy); border-color: #cbd5e1; }
+    .btn-outline:hover { background: #f1f5f9; }
+
+    .btn-danger { background: #fff1f2; color: var(--danger); border-color: #fecdd3; }
+    .btn-danger:hover { background: #ffe4e6; }
+
+    .btn-sm { padding: 6px 11px; font-size: 0.83rem; }
+
+    /* Procedure & Interactive Sandbox */
+    .instruction-list {
+      margin: 0 0 12px;
+      padding-left: 20px;
+    }
+    .instruction-list li {
+      margin-bottom: 6px;
+      font-size: 0.93rem;
+    }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 780px) {
+      .sim-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .canvas-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    canvas {
+      width: 100%;
+      height: auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    .controls-panel {
+      display: grid;
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .slider-row label {
+      font-weight: 600;
+      color: var(--navy);
+      min-width: 74px;
+    }
+    .slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--teal);
+    }
+    .slider-row strong {
+      min-width: 62px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .readout-chip {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .readout-chip .lbl {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .readout-chip .val {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 9px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.84rem;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    td input[type="number"] {
+      min-width: 84px;
+      text-align: center;
+      padding: 6px 7px;
+    }
+
+    .calc-val {
+      font-weight: 700;
+      color: var(--teal);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .theory-badge {
+      display: none;
+      margin-top: 4px;
+      font-size: 0.76rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 600;
+    }
+    .show-theory .theory-badge {
+      display: inline-block;
+    }
+
+    .status-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .question-box {
+      margin-bottom: 14px;
+    }
+    .question-box label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--navy);
+      font-size: 0.93rem;
+    }
+
+    .print-only {
+      display: none;
+    }
+
+    /* Toast & Modal */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy-dark);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.89rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 50;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 14px;
+      max-width: 400px;
+      width: 100%;
+      padding: 20px 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+    }
+    .modal-card h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+    }
+    .modal-card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Print styles (A4 clean lab report) */
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 11pt;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block;
+      }
+      .hero {
+        background: #143250 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 12px 16px;
+        margin-bottom: 10px;
+        box-shadow: none;
+      }
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-color: #94a3b8;
+      }
+      th {
+        background: #143250 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      input, textarea {
+        border: 1px solid #94a3b8;
+      }
+      .sim-layout {
+        grid-template-columns: 1fr;
+      }
+      .sign-box {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px dashed #94a3b8;
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="hero">
+      <div class="hero-badge">700223-165 ฟิสิกส์พื้นฐาน · ภาคการศึกษาที่ 2/2569</div>
+      <h1>ปฏิบัติการที่ 3: กฎกำลังสองผกผันของแรงโน้มถ่วง (Gravity Force Lab)</h1>
+      <p>ใบงานบันทึกผลแล็บประจำกลุ่ม (2–3 คนต่อกลุ่ม) สำหรับนักศึกษาสาขาวิชาวิทยาศาสตร์การประมง</p>
+      <div class="hero-meta">
+        <span>ผู้สอน: ผศ.ดร.พิสิษฐ์ สุวรรณแพทย์</span>
+        <span>ห้องเรียน: อาคารเรียนรวม ร.2106 (วันศุกร์ 14:50–17:30 น.)</span>
+      </div>
+    </header>
+
+    <!-- Section 1: Group Info (2-3 Members) -->
+    <section class="card" id="groupSection">
+      <div class="card-header">
+        <h2 class="card-title"><span class="step-num">1</span> ข้อมูลสมาชิกกลุ่ม (2–3 คน)</h2>
+        <div class="btn-row no-print">
+          <button type="button" class="btn btn-outline btn-sm" id="toggleMember3Btn">+ เพิ่มคนที่ 3</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 12px;">
+        <div>
+          <label class="field-label" for="groupName">ชื่อกลุ่ม / หมายเลขกลุ่ม</label>
+          <input type="text" id="groupName" placeholder="เช่น กลุ่ม 03 (ปลากะพงขาว)" />
+        </div>
+        <div>
+          <label class="field-label" for="labDate">วันที่ทำปฏิบัติการ</label>
+          <input type="text" id="labDate" placeholder="เช่น ศุกร์ที่ 26 ธันวาคม 2569" />
+        </div>
+      </div>
+
+      <div id="membersContainer">
+        <!-- Member 1 -->
+        <div class="member-row" data-member="1">
+          <div class="member-label">คนที่ 1</div>
+          <div>
+            <label class="field-label" for="id1">รหัสนักศึกษา</label>
+            <input type="text" id="id1" placeholder="เช่น 680123456" />
+          </div>
+          <div>
+            <label class="field-label" for="name1">ชื่อ - นามสกุล</label>
+            <input type="text" id="name1" placeholder="กรอกชื่อ-นามสกุล สมาชิกคนที่ 1" />
+          </div>
+          <div class="status-note">หัวหน้ากลุ่ม</div>
+        </div>
+
+        <!-- Member 2 -->
+        <div class="member-row" data-member="2">
+          <div class="member-label">คนที่ 2</div>
+          <div>
+            <label class="field-label" for="id2">รหัสนักศึกษา</label>
+            <input type="text" id="id2" placeholder="เช่น 680123457" />
+          </div>
+          <div>
+            <label class="field-label" for="name2">ชื่อ - นามสกุล</label>
+            <input type="text" id="name2" placeholder="กรอกชื่อ-นามสกุล สมาชิกคนที่ 2" />
+          </div>
+          <div class="status-note">สมาชิก</div>
+        </div>
+
+        <!-- Member 3 (Optional) -->
+        <div class="member-row" data-member="3" id="member3Row" style="display: none;">
+          <div class="member-label">คนที่ 3</div>
+          <div>
+            <label class="field-label" for="id3">รหัสนักศึกษา</label>
+            <input type="text" id="id3" placeholder="เช่น 680123458" />
+          </div>
+          <div>
+            <label class="field-label" for="name3">ชื่อ - นามสกุล</label>
+            <input type="text" id="name3" placeholder="กรอกชื่อ-นามสกุล สมาชิกคนที่ 3" />
+          </div>
+          <div class="no-print">
+            <button type="button" class="btn btn-danger btn-sm" id="removeMember3Btn">ลบคนที่ 3</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: PhET Procedure & Interactive Gravity Sandbox -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title"><span class="step-num">2</span> ขั้นตอนการทดลอง PhET: Gravity Force Lab</h2>
+        <a class="btn btn-teal btn-sm no-print" href="https://phet.colorado.edu/sims/html/gravity-force-lab/latest/gravity-force-lab_all.html" target="_blank" rel="noopener noreferrer">
+          เปิด PhET Gravity Force Lab ↗
+        </a>
+      </div>
+
+      <div class="sim-layout">
+        <div>
+          <ol class="instruction-list">
+            <li>เปิดโปรแกรมจำลอง <strong>PhET: Gravity Force Lab</strong> แล้วเลือกแสดงค่าแรงเป็น <strong>Scientific Notation</strong> (สัญกรณ์วิทยาศาสตร์) เพื่อให้อ่านตัวเลขง่าย</li>
+            <li>ตั้งค่ามวล <strong>m<sub>1</sub> = 200 kg</strong> และ <strong>m<sub>2</sub> = 400 kg</strong> เลื่อนระยะห่างระหว่างจุดศูนย์กลางมวลเป็น <strong>r = 4.0 m</strong> แล้วบันทึกขนาดแรงที่กระทำต่อมวลทั้งสองฝั่ง (<strong>F<sub>12</sub></strong> และ <strong>F<sub>21</sub></strong>)</li>
+            <li>เพิ่มระยะห่างเป็น <strong>r = 8.0 m</strong> (เป็น 2 เท่า) สังเกตและบันทึกว่าแรงโน้มถ่วงลดลงเหลือเป็นกี่เท่าของค่าเดิม</li>
+            <li>ปรับมวล <strong>m<sub>1</sub> = 400 kg</strong> (ให้เท่ากับ m<sub>2</sub>) ที่ระยะห่าง <strong>r = 8.0 m</strong> และ <strong>r = 4.0 m</strong> บันทึกค่าแรงทั้งสองฝั่งเพื่อยืนยันกฎข้อที่สามของนิวตัน</li>
+          </ol>
+          <p class="status-note">
+            <strong>สมการอ้างอิงบทที่ 3:</strong> กฎความโน้มถ่วงสากล <strong>F = G m<sub>1</sub>m<sub>2</sub> / r²</strong> โดยค่าคงตัวความโน้มถ่วงสากล <strong>G = 6.674 × 10⁻¹¹ N·m²/kg²</strong>
+          </p>
+        </div>
+
+        <div class="canvas-box no-print">
+          <div style="font-weight: 700; color: var(--navy); font-size: 0.9rem; margin-bottom: 6px;">
+            แบบจำลองแรงดึงดูดระหว่างมวล (ปรับลองดูก่อนเข้า PhET)
+          </div>
+          <canvas id="gravCanvas" width="420" height="175" aria-label="แบบจำลองแรงโน้มถ่วงระหว่างมวลสองก้อน"></canvas>
+          <div class="controls-panel">
+            <div class="slider-row">
+              <label for="m1Slider">มวล m₁:</label>
+              <input type="range" id="m1Slider" min="100" max="1000" step="100" value="200" />
+              <strong id="m1Val">200 kg</strong>
+            </div>
+            <div class="slider-row">
+              <label for="m2Slider">มวล m₂:</label>
+              <input type="range" id="m2Slider" min="100" max="1000" step="100" value="400" />
+              <strong id="m2Val">400 kg</strong>
+            </div>
+            <div class="slider-row">
+              <label for="rSlider">ระยะห่าง r:</label>
+              <input type="range" id="rSlider" min="2" max="10" step="0.5" value="4" />
+              <strong id="rVal">4.0 m</strong>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-chip">
+                <span class="lbl">แรงที่ m₂ ดึง m₁ (F₁₂)</span>
+                <span class="val" id="f12Out">3.34 × 10⁻⁷ N</span>
+              </div>
+              <div class="readout-chip">
+                <span class="lbl">แรงที่ m₁ ดึง m₂ (F₂₁)</span>
+                <span class="val" id="f21Out">3.34 × 10⁻⁷ N</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Data Table & Live Inverse-Square Graph -->
+    <section class="card" id="tableSection">
+      <div class="card-header">
+        <h2 class="card-title"><span class="step-num">3</span> ตารางบันทึกผลการทดลองและกราฟกฎกำลังสองผกผัน</h2>
+        <div class="btn-row no-print">
+          <button type="button" class="btn btn-outline btn-sm" id="toggleCheckBtn">ตรวจเทียบค่าทฤษฎี</button>
+        </div>
+      </div>
+
+      <p class="status-note" style="margin-top: 0; margin-bottom: 10px;">
+        <strong>คำแนะนำการกรอกหน่วย:</strong> ให้กรอกเฉพาะตัวเลขหน้า <strong>× 10⁻⁷ N</strong> (เช่น หาก PhET แสดง <code>3.34 × 10⁻⁷ N</code> ให้กรอก <strong>3.34</strong> หรือหากแสดง <code>8.34 × 10⁻⁸ N</code> ซึ่งเท่ากับ <code>0.834 × 10⁻⁷ N</code> ให้กรอก <strong>0.834</strong>)
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 62px;">ครั้งที่</th>
+              <th>m₁ (kg)</th>
+              <th>m₂ (kg)</th>
+              <th>ระยะห่าง r (m)</th>
+              <th>แรง F₁₂ (× 10⁻⁷ N)</th>
+              <th>แรง F₂₁ (× 10⁻⁷ N)</th>
+              <th>อัตราส่วนเทียบครั้งที่ 1<br />(F / F₁)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1</strong></td>
+              <td>200</td>
+              <td>400</td>
+              <td><strong>4.0</strong></td>
+              <td>
+                <input type="number" step="0.001" min="0" id="f12_1" placeholder="เช่น 3.34" />
+                <div class="theory-badge">ทฤษฎี: 3.337</div>
+              </td>
+              <td>
+                <input type="number" step="0.001" min="0" id="f21_1" placeholder="เช่น 3.34" />
+                <div class="theory-badge">ทฤษฎี: 3.337</div>
+              </td>
+              <td><span class="calc-val" id="ratio_1">1.00</span></td>
+            </tr>
+            <tr>
+              <td><strong>2</strong></td>
+              <td>200</td>
+              <td>400</td>
+              <td><strong>8.0</strong></td>
+              <td>
+                <input type="number" step="0.001" min="0" id="f12_2" placeholder="× 10⁻⁷ N" />
+                <div class="theory-badge">ทฤษฎี: 0.834</div>
+              </td>
+              <td>
+                <input type="number" step="0.001" min="0" id="f21_2" placeholder="× 10⁻⁷ N" />
+                <div class="theory-badge">ทฤษฎี: 0.834</div>
+              </td>
+              <td>
+                <span class="calc-val" id="ratio_2">—</span>
+                <div class="theory-badge">ทฤษฎี: 0.25 (1/4)</div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>3</strong></td>
+              <td>400</td>
+              <td>400</td>
+              <td><strong>8.0</strong></td>
+              <td>
+                <input type="number" step="0.001" min="0" id="f12_3" placeholder="× 10⁻⁷ N" />
+                <div class="theory-badge">ทฤษฎี: 1.669</div>
+              </td>
+              <td>
+                <input type="number" step="0.001" min="0" id="f21_3" placeholder="× 10⁻⁷ N" />
+                <div class="theory-badge">ทฤษฎี: 1.669</div>
+              </td>
+              <td>
+                <span class="calc-val" id="ratio_3">—</span>
+                <div class="theory-badge">ทฤษฎี: 0.50 (1/2)</div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>4</strong></td>
+              <td>400</td>
+              <td>400</td>
+              <td><strong>4.0</strong></td>
+              <td>
+                <input type="number" step="0.001" min="0" id="f12_4" placeholder="× 10⁻⁷ N" />
+                <div class="theory-badge">ทฤษฎี: 6.674</div>
+              </td>
+              <td>
+                <input type="number" step="0.001" min="0" id="f21_4" placeholder="× 10⁻⁷ N" />
+                <div class="theory-badge">ทฤษฎี: 6.674</div>
+              </td>
+              <td>
+                <span class="calc-val" id="ratio_4">—</span>
+                <div class="theory-badge">ทฤษฎี: 2.00</div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top: 14px;">
+        <div style="font-weight: 700; color: var(--navy); font-size: 0.92rem; margin-bottom: 6px;">
+          กราฟเปรียบเทียบแรงโน้มถ่วง (F) กับระยะห่าง (r) — เส้นโค้งทฤษฎี (1/r²) เทียบกับจุดทดลองของกลุ่ม
+        </div>
+        <canvas id="graphCanvas" width="880" height="255" aria-label="กราฟกฎกำลังสองผกผันของแรงโน้มถ่วง"></canvas>
+      </div>
+    </section>
+
+    <!-- Section 4: Discussion Questions -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title"><span class="step-num">4</span> สรุปและอภิปรายผลท้ายปฏิบัติการ</h2>
+      </div>
+
+      <div class="question-box">
+        <label for="q1">1. เมื่อเพิ่มระยะห่างจาก r = 4.0 m เป็น r = 8.0 m (2 เท่า) โดยคงมวลไว้เท่าเดิม แรงโน้มถ่วงลดลงเหลือเป็นกี่เท่าของค่าเดิม และสอดคล้องกับกฎกำลังสองผกผัน (1/r²) อย่างไร?</label>
+        <textarea id="q1" placeholder="สรุปสัดส่วนการลดลงของแรงและอธิบายความหมายของ 1/r²..."></textarea>
+      </div>
+
+      <div class="question-box">
+        <label for="q2">2. ในกรณีที่มวลไม่เท่ากัน (m₁ = 200 kg, m₂ = 400 kg) แรงที่ m₂ ดึง m₁ (F₁₂) กับแรงที่ m₁ ดึง m₂ (F₂₁) มีขนาดเท่ากันหรือไม่ สอดคล้องกับกฎข้อใดของนิวตัน?</label>
+        <textarea id="q2" placeholder="เปรียบเทียบขนาดและทิศทางของ F12 และ F21 พร้อมอ้างอิงกฎการเคลื่อนที่ของนิวตัน..."></textarea>
+      </div>
+
+      <div class="question-box" style="margin-bottom: 0;">
+        <label for="q3">3. เชื่อมโยงสู่งานประมง: แรงดึงดูดโน้มถ่วงจากดวงจันทร์และดวงอาทิตย์ทำให้เกิดปรากฏการณ์น้ำเกิด (Spring Tide) และน้ำตาย (Neap Tide) ต่างกันอย่างไร และมีผลต่อการจัดการบ่อเพาะเลี้ยงสัตว์น้ำชายฝั่งอย่างไร?</label>
+        <textarea id="q3" placeholder="อธิบายตำแหน่งดวงจันทร์-โลก-ดวงอาทิตย์ และการวางแผนถ่ายเทน้ำในบ่อชายฝั่ง..."></textarea>
+      </div>
+
+      <!-- Print-only sign-off -->
+      <div class="print-only sign-box">
+        <div>
+          ลงชื่อผู้ส่งงาน (ตัวแทนกลุ่ม) ....................................................<br />
+          วันที่ส่ง ....................................................
+        </div>
+        <div>
+          บันทึกคะแนนผู้สอน: ............... / ............... คะแนน<br />
+          ความเห็นผู้สอน ..................................................................
+        </div>
+      </div>
+    </section>
+
+    <!-- Action Bar -->
+    <div class="card no-print" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+      <div class="status-note" id="saveStatus">ข้อมูลจะถูกบันทึกลงในเบราว์เซอร์อัตโนมัติ</div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-outline" id="saveBtn">บันทึกข้อมูล</button>
+        <button type="button" class="btn btn-primary" id="printBtn">พิมพ์ / บันทึกเป็น PDF ส่งงาน</button>
+        <button type="button" class="btn btn-danger" id="clearBtn">ล้างข้อมูล</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Confirm Clear Modal -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 id="modalTitle">ยืนยันการล้างข้อมูลใบงาน</h3>
+      <p>ข้อมูลสมาชิกกลุ่ม ตัวเลขในตาราง และคำตอบทั้งหมดในหน้านี้จะถูกลบออก ต้องการดำเนินการต่อหรือไม่?</p>
+      <div class="btn-row" style="justify-content: flex-end;">
+        <button type="button" class="btn btn-outline" id="cancelClearBtn">ยกเลิก</button>
+        <button type="button" class="btn btn-danger" id="confirmClearBtn">ล้างข้อมูลทั้งหมด</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "phys700223_lab03_v1";
+      const G = 6.674e-11;
+      const FIELD_IDS = [
+        "groupName", "labDate",
+        "id1", "name1", "id2", "name2", "id3", "name3",
+        "f12_1", "f21_1", "f12_2", "f21_2",
+        "f12_3", "f21_3", "f12_4", "f21_4",
+        "q1", "q2", "q3"
+      ];
+
+      const member3Row = document.getElementById("member3Row");
+      const toggleMember3Btn = document.getElementById("toggleMember3Btn");
+      const removeMember3Btn = document.getElementById("removeMember3Btn");
+      const tableSection = document.getElementById("tableSection");
+      const toggleCheckBtn = document.getElementById("toggleCheckBtn");
+      const saveBtn = document.getElementById("saveBtn");
+      const printBtn = document.getElementById("printBtn");
+      const clearBtn = document.getElementById("clearBtn");
+      const confirmModal = document.getElementById("confirmModal");
+      const cancelClearBtn = document.getElementById("cancelClearBtn");
+      const confirmClearBtn = document.getElementById("confirmClearBtn");
+      const saveStatus = document.getElementById("saveStatus");
+      const toastEl = document.getElementById("toast");
+
+      let hasMember3 = false;
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+      }
+
+      function setMember3Visible(visible) {
+        hasMember3 = visible;
+        member3Row.style.display = visible ? "grid" : "none";
+        toggleMember3Btn.style.display = visible ? "none" : "inline-flex";
+      }
+
+      function saveData(silent) {
+        const payload = { hasMember3, fields: {} };
+        FIELD_IDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) payload.fields[id] = el.value;
+        });
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, "0");
+          const mm = String(now.getMinutes()).padStart(2, "0");
+          saveStatus.textContent = "บันทึกล่าสุดเวลา " + hh + ":" + mm + " น.";
+          if (!silent) showToast("บันทึกข้อมูลใบงานเรียบร้อย");
+        } catch (err) {
+          if (!silent) showToast("ไม่สามารถบันทึกในเบราว์เซอร์ได้");
+        }
+      }
+
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const payload = JSON.parse(raw);
+          if (payload && typeof payload === "object") {
+            if (payload.hasMember3) setMember3Visible(true);
+            if (payload.fields) {
+              FIELD_IDS.forEach((id) => {
+                const el = document.getElementById(id);
+                if (el && payload.fields[id] !== undefined) {
+                  el.value = payload.fields[id];
+                }
+              });
+            }
+          }
+        } catch (err) {}
+      }
+
+      // Compute ratios and update inverse-square graph
+      function updateRatiosAndGraph() {
+        const f1 = parseFloat(document.getElementById("f12_1").value);
+        const f2 = parseFloat(document.getElementById("f12_2").value);
+        const f3 = parseFloat(document.getElementById("f12_3").value);
+        const f4 = parseFloat(document.getElementById("f12_4").value);
+
+        const setRatio = (id, val) => {
+          const el = document.getElementById(id);
+          if (!Number.isNaN(f1) && f1 > 0 && !Number.isNaN(val) && val >= 0) {
+            el.textContent = (val / f1).toFixed(2);
+          } else {
+            el.textContent = "—";
+          }
+        };
+
+        document.getElementById("ratio_1").textContent = (!Number.isNaN(f1) && f1 > 0) ? "1.00" : "—";
+        setRatio("ratio_2", f2);
+        setRatio("ratio_3", f3);
+        setRatio("ratio_4", f4);
+
+        const pts200 = [];
+        const pts400 = [];
+        if (!Number.isNaN(f1) && f1 >= 0) pts200.push({ r: 4.0, f: f1 });
+        if (!Number.isNaN(f2) && f2 >= 0) pts200.push({ r: 8.0, f: f2 });
+        if (!Number.isNaN(f3) && f3 >= 0) pts400.push({ r: 8.0, f: f3 });
+        if (!Number.isNaN(f4) && f4 >= 0) pts400.push({ r: 4.0, f: f4 });
+
+        drawInverseSquareGraph(pts200, pts400);
+      }
+
+      const graphCanvas = document.getElementById("graphCanvas");
+      const gCtx = graphCanvas.getContext("2d");
+
+      function drawInverseSquareGraph(pts200, pts400) {
+        const w = graphCanvas.width;
+        const h = graphCanvas.height;
+        gCtx.clearRect(0, 0, w, h);
+
+        const padL = 72, padR = 28, padT = 24, padB = 44;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        const minR = 2.0, maxR = 10.0;
+        const maxY = 10.0; // in 10^-7 N
+
+        const mapX = (r) => padL + ((r - minR) / (maxR - minR)) * plotW;
+        const mapY = (f) => padT + plotH - (Math.min(maxY, f) / maxY) * plotH;
+
+        // Grid
+        gCtx.save();
+        gCtx.strokeStyle = "#e2e8f0";
+        gCtx.lineWidth = 1;
+        for (let r = 2; r <= 10; r += 1) {
+          const px = mapX(r);
+          gCtx.beginPath(); gCtx.moveTo(px, padT); gCtx.lineTo(px, padT + plotH); gCtx.stroke();
+          gCtx.fillStyle = "#64748b";
+          gCtx.font = "11px sans-serif";
+          gCtx.textAlign = "center";
+          gCtx.fillText(r.toFixed(1), px, padT + plotH + 16);
+        }
+        for (let y = 0; y <= maxY; y += 2) {
+          const py = mapY(y);
+          gCtx.beginPath(); gCtx.moveTo(padL, py); gCtx.lineTo(padL + plotW, py); gCtx.stroke();
+          gCtx.fillStyle = "#64748b";
+          gCtx.font = "11px sans-serif";
+          gCtx.textAlign = "right";
+          gCtx.fillText(String(y), padL - 8, py + 4);
+        }
+
+        // Axes
+        gCtx.strokeStyle = "#334155";
+        gCtx.lineWidth = 1.5;
+        gCtx.beginPath();
+        gCtx.moveTo(padL, padT);
+        gCtx.lineTo(padL, padT + plotH);
+        gCtx.lineTo(padL + plotW, padT + plotH);
+        gCtx.stroke();
+
+        // Axis labels
+        gCtx.fillStyle = "#143250";
+        gCtx.font = "bold 12px sans-serif";
+        gCtx.textAlign = "center";
+        gCtx.fillText("ระยะห่างระหว่างจุดศูนย์กลางมวล r (เมตร)", padL + plotW / 2, h - 8);
+
+        gCtx.save();
+        gCtx.translate(18, padT + plotH / 2);
+        gCtx.rotate(-Math.PI / 2);
+        gCtx.fillText("แรงโน้มถ่วง F (× 10⁻⁷ N)", 0, 0);
+        gCtx.restore();
+
+        // Theoretical 1/r^2 curves
+        function drawTheoryCurve(m1, m2, color, dash) {
+          gCtx.save();
+          gCtx.strokeStyle = color;
+          gCtx.lineWidth = 2;
+          if (dash) gCtx.setLineDash(dash);
+          gCtx.beginPath();
+          let started = false;
+          for (let r = 2.6; r <= 10.0; r += 0.1) {
+            const f = (G * m1 * m2) / (r * r) / 1e-7;
+            if (f > maxY) continue;
+            const px = mapX(r);
+            const py = mapY(f);
+            if (!started) { gCtx.moveTo(px, py); started = true; }
+            else gCtx.lineTo(px, py);
+          }
+          gCtx.stroke();
+          gCtx.restore();
+        }
+
+        drawTheoryCurve(200, 400, "rgba(15, 118, 110, 0.55)", [5, 4]);
+        drawTheoryCurve(400, 400, "rgba(217, 119, 6, 0.55)", [5, 4]);
+
+        // Plot student points
+        function drawPoints(pts, color) {
+          pts.forEach((p) => {
+            const px = mapX(p.r);
+            const py = mapY(p.f);
+            gCtx.save();
+            gCtx.fillStyle = color;
+            gCtx.beginPath();
+            gCtx.arc(px, py, 6, 0, Math.PI * 2);
+            gCtx.fill();
+            gCtx.fillStyle = "#ffffff";
+            gCtx.beginPath();
+            gCtx.arc(px, py, 2.3, 0, Math.PI * 2);
+            gCtx.fill();
+            gCtx.restore();
+          });
+        }
+
+        drawPoints(pts200, "#0f766e");
+        drawPoints(pts400, "#d97706");
+
+        // Legend
+        const legX = w - 265;
+        const legY = padT + 14;
+        gCtx.fillStyle = "rgba(255,255,255,0.94)";
+        gCtx.strokeStyle = "#cbd5e1";
+        gCtx.lineWidth = 1;
+        gCtx.fillRect(legX - 8, legY - 12, 232, 44);
+        gCtx.strokeRect(legX - 8, legY - 12, 232, 44);
+
+        gCtx.fillStyle = "#0f766e";
+        gCtx.beginPath(); gCtx.arc(legX + 6, legY, 4.5, 0, Math.PI * 2); gCtx.fill();
+        gCtx.fillStyle = "#1e293b";
+        gCtx.font = "11.5px sans-serif";
+        gCtx.textAlign = "left";
+        gCtx.fillText("m₁ = 200 kg, m₂ = 400 kg (จุด + เส้นทฤษฎี)", legX + 18, legY + 4);
+
+        gCtx.fillStyle = "#d97706";
+        gCtx.beginPath(); gCtx.arc(legX + 6, legY + 20, 4.5, 0, Math.PI * 2); gCtx.fill();
+        gCtx.fillStyle = "#1e293b";
+        gCtx.fillText("m₁ = 400 kg, m₂ = 400 kg (จุด + เส้นทฤษฎี)", legX + 18, legY + 24);
+
+        gCtx.restore();
+      }
+
+      // Interactive Gravity Force Visualizer
+      const gravCanvas = document.getElementById("gravCanvas");
+      const vCtx = gravCanvas.getContext("2d");
+      const m1Slider = document.getElementById("m1Slider");
+      const m2Slider = document.getElementById("m2Slider");
+      const rSlider = document.getElementById("rSlider");
+      const m1Val = document.getElementById("m1Val");
+      const m2Val = document.getElementById("m2Val");
+      const rVal = document.getElementById("rVal");
+      const f12Out = document.getElementById("f12Out");
+      const f21Out = document.getElementById("f21Out");
+
+      function formatSci(val) {
+        if (val <= 0) return "0 N";
+        const exp = Math.floor(Math.log10(val));
+        const mant = (val / Math.pow(10, exp)).toFixed(2);
+        return mant + " × 10^(" + exp + ") N";
+      }
+
+      function drawArrow(ctx, x1, y1, x2, y2, color) {
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        if (Math.hypot(dx, dy) < 6) return;
+        const angle = Math.atan2(dy, dx);
+        const head = 8;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - head * Math.cos(angle - Math.PI / 6), y2 - head * Math.sin(angle - Math.PI / 6));
+        ctx.lineTo(x2 - head * Math.cos(angle + Math.PI / 6), y2 - head * Math.sin(angle + Math.PI / 6));
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function renderGravitySim() {
+        const m1 = Number(m1Slider.value);
+        const m2 = Number(m2Slider.value);
+        const r = Number(rSlider.value);
+
+        m1Val.textContent = m1 + " kg";
+        m2Val.textContent = m2 + " kg";
+        rVal.textContent = r.toFixed(1) + " m";
+
+        const F = (G * m1 * m2) / (r * r);
+        const fStr = (F / 1e-7).toFixed(2) + " × 10⁻⁷ N";
+        f12Out.textContent = fStr;
+        f21Out.textContent = fStr;
+
+        const w = gravCanvas.width;
+        const h = gravCanvas.height;
+        vCtx.clearRect(0, 0, w, h);
+
+        const cy = 92;
+        const span = 70 + ((r - 2) / 8) * 210; // pixel distance between centers
+        const cx1 = w / 2 - span / 2;
+        const cx2 = w / 2 + span / 2;
+
+        const rad1 = 16 + (m1 / 1000) * 16;
+        const rad2 = 16 + (m2 / 1000) * 16;
+
+        // Ruler line below
+        const rulerY = 148;
+        vCtx.save();
+        vCtx.strokeStyle = "#94a3b8";
+        vCtx.lineWidth = 1.4;
+        vCtx.setLineDash([4, 3]);
+        vCtx.beginPath();
+        vCtx.moveTo(cx1, cy + rad1 + 4); vCtx.lineTo(cx1, rulerY);
+        vCtx.moveTo(cx2, cy + rad2 + 4); vCtx.lineTo(cx2, rulerY);
+        vCtx.stroke();
+        vCtx.setLineDash([]);
+        vCtx.beginPath();
+        vCtx.moveTo(cx1, rulerY); vCtx.lineTo(cx2, rulerY);
+        vCtx.stroke();
+        vCtx.fillStyle = "#143250";
+        vCtx.font = "bold 12px sans-serif";
+        vCtx.textAlign = "center";
+        vCtx.fillText("r = " + r.toFixed(1) + " m", w / 2, rulerY + 16);
+        vCtx.restore();
+
+        // Spheres
+        vCtx.save();
+        vCtx.fillStyle = "#143250";
+        vCtx.beginPath(); vCtx.arc(cx1, cy, rad1, 0, Math.PI * 2); vCtx.fill();
+        vCtx.fillStyle = "#0f766e";
+        vCtx.beginPath(); vCtx.arc(cx2, cy, rad2, 0, Math.PI * 2); vCtx.fill();
+
+        vCtx.fillStyle = "#ffffff";
+        vCtx.font = "bold 11px sans-serif";
+        vCtx.textAlign = "center";
+        vCtx.fillText("m₁", cx1, cy + 4);
+        vCtx.fillText("m₂", cx2, cy + 4);
+        vCtx.restore();
+
+        // Equal and opposite force arrows above spheres
+        const arrowLen = Math.min(82, Math.max(18, Math.sqrt(F / 1e-7) * 26));
+        const arrowY = 38;
+        drawArrow(vCtx, cx1, arrowY, cx1 + arrowLen, arrowY, "#d97706");
+        drawArrow(vCtx, cx2, arrowY, cx2 - arrowLen, arrowY, "#d97706");
+
+        vCtx.fillStyle = "#b45309";
+        vCtx.font = "bold 11px sans-serif";
+        vCtx.textAlign = "center";
+        vCtx.fillText("F₁₂", cx1 + arrowLen / 2, arrowY - 8);
+        vCtx.fillText("F₂₁", cx2 - arrowLen / 2, arrowY - 8);
+      }
+
+      [m1Slider, m2Slider, rSlider].forEach((s) => s.addEventListener("input", renderGravitySim));
+
+      // Member 3 controls
+      toggleMember3Btn.addEventListener("click", () => {
+        setMember3Visible(true);
+        saveData(true);
+      });
+
+      removeMember3Btn.addEventListener("click", () => {
+        document.getElementById("id3").value = "";
+        document.getElementById("name3").value = "";
+        setMember3Visible(false);
+        saveData(true);
+        showToast("นำช่องสมาชิกคนที่ 3 ออกแล้ว");
+      });
+
+      // Toggle theory check
+      toggleCheckBtn.addEventListener("click", () => {
+        const shown = tableSection.classList.toggle("show-theory");
+        toggleCheckBtn.textContent = shown ? "ซ่อนค่าทฤษฎี" : "ตรวจเทียบค่าทฤษฎี";
+      });
+
+      // Auto-save & live updates
+      FIELD_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", () => {
+            saveData(true);
+            if (id.startsWith("f12_") || id.startsWith("f21_")) {
+              updateRatiosAndGraph();
+            }
+          });
+        }
+      });
+
+      // Save / Print / Clear
+      saveBtn.addEventListener("click", () => saveData(false));
+      printBtn.addEventListener("click", () => {
+        saveData(true);
+        window.print();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        confirmModal.classList.add("open");
+      });
+      cancelClearBtn.addEventListener("click", () => {
+        confirmModal.classList.remove("open");
+      });
+      confirmClearBtn.addEventListener("click", () => {
+        FIELD_IDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.value = "";
+        });
+        setMember3Visible(false);
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {}
+        confirmModal.classList.remove("open");
+        updateRatiosAndGraph();
+        saveStatus.textContent = "ล้างข้อมูลเรียบร้อยแล้ว";
+        showToast("ล้างข้อมูลใบงานทั้งหมดแล้ว");
+      });
+
+      loadData();
+      updateRatiosAndGraph();
+      renderGravitySim();
+    })();
+  </script>
+</body>
+</html>
